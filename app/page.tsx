@@ -9,17 +9,15 @@ import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
-    <>
+    <div className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="flex-1 w-full bg-white">
-        <Hero />
-        <Products />
-        <Benefits />
-        <Catalog />
-        <CTA />
-        <Contact />
-      </main>
+      <Hero />
+      <Products />
+      <Benefits />
+      <Catalog />
+      <CTA />
+      <Contact />
       <Footer />
-    </>
+    </div>
   );
 }

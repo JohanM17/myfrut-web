@@ -1,18 +1,17 @@
-import { Container } from "./ui/Container";
-import { Button } from "./ui/Button";
-
 export function CTA() {
   return (
-    <section className="py-20 bg-primary">
-      <Container className="text-center text-white">
-        <h2 className="text-3xl md:text-5xl font-bold mb-6">Impulsa las ventas de tu negocio hoy mismo</h2>
-        <p className="text-lg md:text-xl text-green-100 mb-8 max-w-2xl mx-auto">
-          Conviértete en uno de nuestros distribuidores exclusivos y asegura el suministro constante de las mejores frutas para tus clientes.
+    <section className="py-24 bg-gradient-to-r from-green-700 to-green-600 relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-6 relative z-10 text-center">
+        <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 drop-shadow-md">
+          ¿Necesita fruta para su negocio?
+        </h2>
+        <p className="text-xl md:text-2xl text-green-100 mb-10 font-medium">
+          Haga su pedido fácil por WhatsApp
         </p>
-        <Button className="bg-white text-primary hover:bg-gray-100 text-lg px-8 py-4 font-bold rounded-full">
-          Hablar con un asesor
-        </Button>
-      </Container>
+        <button className="bg-green-600 hover:bg-green-700 text-white font-bold px-10 py-4 rounded-lg text-lg shadow-lg border border-green-500 hover:border-green-400 transition-colors">
+          Pedir por WhatsApp
+        </button>
+      </div>
     </section>
   );
 }

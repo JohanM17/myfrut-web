@@ -1,20 +1,29 @@
-import { Container } from "./ui/Container";
+import Image from "next/image";
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur border-b border-gray-100 shadow-sm">
-      <Container className="flex h-16 items-center justify-between">
-        <div className="flex items-center gap-2">
-          {/* Aquí irá el Logo */}
-          <div className="font-bold text-2xl text-primary tracking-tight">MayFrut</div>
+    <header className="sticky top-0 bg-white shadow-sm z-50 h-[80px] flex items-center w-full">
+      <div className="max-w-7xl mx-auto px-6 w-full flex items-center justify-between">
+        {/* Left side: Logo */}
+        <div className="relative w-[140px] h-[40px] flex items-center justify-center bg-gray-100 rounded">
+          {/* Logo Placeholder */}
+          <span className="text-gray-400 text-sm font-bold">Logo Placeholder</span>
         </div>
-        <nav className="hidden md:flex gap-6 items-center">
-          <a href="#inicio" className="text-sm font-medium hover:text-primary transition-colors">Inicio</a>
-          <a href="#productos" className="text-sm font-medium hover:text-primary transition-colors">Productos</a>
-          <a href="#beneficios" className="text-sm font-medium hover:text-primary transition-colors">Beneficios</a>
-          <a href="#contacto" className="text-sm font-medium hover:text-primary transition-colors">Contacto</a>
+
+        {/* Center: Nav links */}
+        <nav className="hidden md:flex gap-8 items-center">
+          <a href="#inicio" className="text-gray-600 font-medium hover:text-green-600 transition-colors">Inicio</a>
+          <a href="#productos" className="text-gray-600 font-medium hover:text-green-600 transition-colors">Productos</a>
+          <a href="#contacto" className="text-gray-600 font-medium hover:text-green-600 transition-colors">Contacto</a>
         </nav>
-      </Container>
+
+        {/* Right side: Button */}
+        <div>
+          <a href="#contacto" className="bg-green-600 hover:bg-green-700 text-white rounded-lg px-5 py-2 font-medium transition-colors flex items-center gap-2 shadow-sm">
+            WhatsApp
+          </a>
+        </div>
+      </div>
     </header>
   );
 }

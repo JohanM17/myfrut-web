@@ -6,7 +6,7 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "MayFrut | Frutas Frescas de Colombia",
+  title: "MayFrut | Frutas Frescas - Colombia",
   description: "MayFrut es una empresa colombiana distribuidora de frutas de la más alta calidad para tiendas y distribuidores.",
 };
 

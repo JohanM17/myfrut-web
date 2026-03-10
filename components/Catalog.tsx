@@ -1,20 +1,32 @@
-import { Container } from "./ui/Container";
 import { SectionTitle } from "./ui/SectionTitle";
-import { Button } from "./ui/Button";
 
 export function Catalog() {
+  const catalogFruits = [
+    "Manzana Roja", "Pera", "Kiwi", "Uvas", "Arándanos", "Mandarina"
+  ];
+
   return (
-    <section id="catalogo" className="py-20 bg-white">
-      <Container className="text-center">
-        <SectionTitle 
-          title="Nuestro Catálogo Completo" 
-          subtitle="Descarga nuestro catálogo de productos con precios mayoristas actualizados o consúltalo en línea."
-        />
-        <div className="mt-8 flex justify-center gap-4">
-          <Button variant="outline" className="px-8">Ver en Línea</Button>
-          <Button variant="primary" className="px-8 bg-orange-500 hover:bg-orange-600 border-none text-white">Descargar PDF</Button>
+    <section id="catalogo" className="py-24 bg-white">
+      <div className="max-w-7xl mx-auto px-6">
+        <SectionTitle title="Catálogo de Frutas" />
+        
+        <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-6 mt-12">
+          {catalogFruits.map((fruit, idx) => (
+            <div key={idx} className="bg-white rounded-xl shadow-sm hover:shadow-md border border-gray-100 overflow-hidden text-center transition-all duration-300">
+              {/* Image Placeholder */}
+              <div className="w-full h-40 bg-gray-200 flex items-center justify-center">
+                <span className="text-gray-400 text-xs px-2">
+                  Image<br/>/public/images/fruits/
+                </span>
+              </div>
+              
+              <div className="p-4">
+                <h3 className="font-semibold text-gray-800 text-lg">{fruit}</h3>
+              </div>
+            </div>
+          ))}
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

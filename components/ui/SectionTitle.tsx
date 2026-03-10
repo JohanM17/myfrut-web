@@ -1,18 +1,17 @@
-import React, { ReactNode } from "react";
+import React from "react";
 
 interface SectionTitleProps {
   title: string;
-  subtitle?: string;
-  className?: string;
 }
 
-export function SectionTitle({ title, subtitle, className = "" }: SectionTitleProps) {
+export function SectionTitle({ title }: SectionTitleProps) {
   return (
-    <div className={`text-center space-y-2 mb-10 ${className}`}>
-      <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl text-primary">
+    <div className="flex items-center justify-center gap-4 mb-12">
+      <div className="h-[1px] w-12 md:w-24 bg-gray-300"></div>
+      <h2 className="text-3xl font-semibold text-gray-800 text-center text-balance">
         {title}
       </h2>
-      {subtitle && <p className="text-lg text-neutral">{subtitle}</p>}
+      <div className="h-[1px] w-12 md:w-24 bg-gray-300"></div>
     </div>
   );
 }
