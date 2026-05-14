@@ -1,16 +1,36 @@
+"use client";
+
+import { motion } from "framer-motion";
+
 export function Contact() {
   return (
-    <section id="contacto" className="py-24 bg-gray-50 border-t border-gray-200">
+    <section className="py-24 bg-gray-50 border-t border-gray-200">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="grid md:grid-cols-2 gap-12 items-center bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-gray-100 max-w-5xl mx-auto">
+        <motion.div 
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.2 }}
+          transition={{ duration: 0.8 }}
+          className="grid md:grid-cols-2 gap-12 items-center bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-gray-100 max-w-5xl mx-auto"
+        >
           
           {/* LEFT SIDE: Map Placeholder */}
-          <div className="h-[250px] bg-gray-200 rounded-xl flex items-center justify-center border border-gray-300 shadow-inner">
+          <motion.div 
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.2, duration: 0.6 }}
+            className="h-[250px] bg-gray-200 rounded-xl flex items-center justify-center border border-gray-300 shadow-inner"
+          >
             <span className="text-gray-500 font-medium text-sm">Map Placeholder</span>
-          </div>
+          </motion.div>
 
           {/* RIGHT SIDE: Contact Info */}
-          <div className="space-y-6">
+          <motion.div 
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.4, duration: 0.6 }}
+            className="space-y-6"
+          >
             <h2 className="text-3xl font-bold text-gray-800">Cali - Colombia</h2>
             <div className="h-[1px] w-full bg-gray-200 my-4" />
             
@@ -38,9 +58,9 @@ export function Contact() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
-        </div>
+        </motion.div>
       </div>
     </section>
   );

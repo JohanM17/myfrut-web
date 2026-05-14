@@ -16,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
+    <html lang="es" className="scroll-pt-[115px] scroll-smooth">
       <body className={`${inter.className} min-h-screen flex flex-col`}>
         {children}
       </body>
