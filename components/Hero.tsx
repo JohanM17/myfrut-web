@@ -33,7 +33,7 @@ export function Hero({ onOpenContact }: HeroProps) {
         whileInView={{ y: 0, opacity: 1 }}
         viewport={{ once: false, amount: 0.1 }}
         transition={{ duration: 0.8, delay: 0.1, type: "spring", stiffness: 50 }}
-        className="absolute bottom-0 right-[-5%] md:right-[0%] lg:right-[-10%] w-[500px] md:w-[750px] lg:w-[1000px] h-[600px] lg:h-[1050px] z-10 pointer-events-none"
+        className="hidden md:block absolute bottom-0 right-[-5%] md:right-[0%] lg:right-[-10%] w-[500px] md:w-[750px] lg:w-[1000px] h-[600px] lg:h-[1050px] z-10 pointer-events-none"
       >
         <Image
           src="/images/mascot/Mascota-Tucan.png"

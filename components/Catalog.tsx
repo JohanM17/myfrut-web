@@ -5,6 +5,8 @@ import { SectionTitle } from "./ui/SectionTitle";
 import { motion } from "framer-motion";
 import { mockApi } from "@/lib/mockApi";
 
+import Image from "next/image";
+
 // Definimos la interfaz para nuestras frutas (Buena práctica en TypeScript)
 interface Fruit {
   id: number;
@@ -87,16 +89,26 @@ export function Catalog() {
                   whileInView={{ opacity: 1, x: 0, y: 0 }}
                   viewport={{ once: false, amount: 0.1 }}
                   transition={{ duration: 0.6, delay: idx * 0.1, ease: "easeOut" }}
-                  className="bg-white rounded-2xl shadow-md hover:shadow-xl border border-gray-100 overflow-hidden text-center transition-shadow duration-300 group cursor-pointer"
+                  className="bg-white rounded-2xl shadow-md hover:shadow-xl border border-gray-100 overflow-hidden text-center transition-shadow duration-300 group cursor-pointer flex flex-col"
                 >
-                  {/* Image Placeholder */}
-                  <div className="w-full h-48 bg-gray-100 flex items-center justify-center overflow-hidden">
-                    <span className="text-gray-400 text-xs px-2 group-hover:scale-110 transition-transform duration-500">
-                      Imagen de<br/>{fruit.name}
-                    </span>
+                  {/* Imagen de la fruta con Next.js Image */}
+                  <div className="relative w-full h-48 bg-gray-50 overflow-hidden">
+                    {fruit.image ? (
+                      <Image
+                        src={fruit.image}
+                        alt={`Fotografía de ${fruit.name}`}
+                        fill
+                        className="object-cover group-hover:scale-110 transition-transform duration-500"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center">
+                        <span className="text-gray-400 text-xs">Sin imagen</span>
+                      </div>
+                    )}
                   </div>
                   
-                  <div className="p-5 border-t border-gray-50 bg-white">
+                  <div className="p-5 border-t border-gray-50 bg-white flex-grow flex flex-col justify-center">
                     <h3 className="font-bold text-gray-800 text-xl group-hover:text-green-600 transition-colors">
                       {fruit.name}
                     </h3>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 export function Contact() {
@@ -14,14 +15,20 @@ export function Contact() {
           className="grid md:grid-cols-2 gap-12 items-center bg-white p-8 md:p-12 rounded-2xl shadow-sm border border-gray-100 max-w-5xl mx-auto"
         >
           
-          {/* LEFT SIDE: Map Placeholder */}
+          {/* LEFT SIDE: Map Image */}
           <motion.div 
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            className="h-[250px] bg-gray-200 rounded-xl flex items-center justify-center border border-gray-300 shadow-inner"
+            className="relative h-[250px] bg-gray-200 rounded-xl flex items-center justify-center border border-gray-300 shadow-inner overflow-hidden"
           >
-            <span className="text-gray-500 font-medium text-sm">Map Placeholder</span>
+            <Image 
+              src="/images/maps/maps_cali.png"
+              alt="Ubicación en Cali"
+              fill
+              className="object-cover hover:scale-105 transition-transform duration-700"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
           </motion.div>
 
           {/* RIGHT SIDE: Contact Info */}

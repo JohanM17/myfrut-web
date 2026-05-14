@@ -5,6 +5,8 @@ import { SectionTitle } from "./ui/SectionTitle";
 import { motion } from "framer-motion";
 import { mockApi } from "@/lib/mockApi";
 
+import Image from "next/image";
+
 interface Product {
   id: number;
   name: string;
@@ -59,14 +61,24 @@ export function Products() {
                   whileInView={{ opacity: 1, scale: 1, y: 0 }}
                   viewport={{ once: false, amount: 0.2 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="bg-white rounded-xl shadow-sm hover:shadow-md p-4 text-center border border-gray-100 transition-all duration-300 hover:border-green-300 hover:-translate-y-2"
+                  className="bg-white rounded-xl shadow-sm hover:shadow-md p-4 text-center border border-gray-100 transition-all duration-300 hover:border-green-300 hover:-translate-y-2 group overflow-hidden"
                 >
-                  {/* Image Placeholder */}
-                  <div className="w-full h-32 bg-gray-100 rounded-md mb-4 flex items-center justify-center">
-                    <span className="text-gray-400 text-[10px]">Imagen de<br/>{product.name}</span>
+                  {/* Imagen del producto */}
+                  <div className="relative w-full h-32 bg-gray-50 rounded-md mb-4 flex items-center justify-center overflow-hidden">
+                    {product.image ? (
+                      <Image
+                        src={product.image}
+                        alt={`Producto ${product.name}`}
+                        fill
+                        className="object-cover group-hover:scale-110 transition-transform duration-500"
+                        sizes="(max-width: 768px) 50vw, 20vw"
+                      />
+                    ) : (
+                      <span className="text-gray-400 text-[10px]">Sin imagen</span>
+                    )}
                   </div>
                   
-                  <h3 className="font-semibold text-gray-800 text-lg">{product.name}</h3>
+                  <h3 className="font-semibold text-gray-800 text-lg group-hover:text-green-600 transition-colors">{product.name}</h3>
                 </motion.article>
               ))}
             </div>
