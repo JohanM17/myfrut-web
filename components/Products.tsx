@@ -1,34 +1,72 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { SectionTitle } from "./ui/SectionTitle";
 import { motion } from "framer-motion";
+import { mockApi } from "@/lib/mockApi";
+
+interface Product {
+  id: number;
+  name: string;
+  image: string;
+}
 
 export function Products() {
-  const products = ["Manzanas", "Peras", "Kiwi", "Uvas", "Arándanos"];
+  const [products, setProducts] = useState<Product[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      setIsLoading(true);
+      try {
+        const data = await mockApi.getFruits();
+        // Solo mostramos los primeros 5 como "destacados"
+        setProducts(data.slice(0, 5));
+      } catch (err: any) {
+        setError(err.message);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchProducts();
+  }, []);
 
   return (
     <section id="productos" className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-6">
         <SectionTitle title="Nuestros Productos" direction="left" />
         
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-          {products.map((product, index) => (
-            <motion.div 
-              key={product}
-              initial={{ opacity: 0, scale: 0.8, y: 30 }}
-              whileInView={{ opacity: 1, scale: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white rounded-xl shadow-sm hover:shadow-md p-4 text-center border border-gray-100 transition-all duration-300 hover:border-green-300 hover:-translate-y-2"
-            >
-              {/* Image Placeholder */}
-              <div className="w-full h-32 bg-gray-200 rounded-md mb-4 flex items-center justify-center">
-                <span className="text-gray-400 text-xs">Image Placeholder<br/>/public/images/fruits/</span>
-              </div>
-              
-              <h3 className="font-semibold text-gray-800 text-lg">{product}</h3>
-            </motion.div>
-          ))}
+        <div className="mt-12 min-h-[200px] flex items-center justify-center">
+          {isLoading && (
+            <div className="w-8 h-8 border-4 border-green-200 border-t-green-600 rounded-full animate-spin" />
+          )}
+
+          {error && !isLoading && (
+            <p className="text-red-500 text-sm">Error al cargar productos.</p>
+          )}
+
+          {!isLoading && !error && (
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 w-full">
+              {products.map((product, index) => (
+                <motion.div 
+                  key={product.id}
+                  initial={{ opacity: 0, scale: 0.8, y: 30 }}
+                  whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                  viewport={{ once: false, amount: 0.2 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  className="bg-white rounded-xl shadow-sm hover:shadow-md p-4 text-center border border-gray-100 transition-all duration-300 hover:border-green-300 hover:-translate-y-2"
+                >
+                  {/* Image Placeholder */}
+                  <div className="w-full h-32 bg-gray-100 rounded-md mb-4 flex items-center justify-center">
+                    <span className="text-gray-400 text-[10px]">Imagen de<br/>{product.name}</span>
+                  </div>
+                  
+                  <h3 className="font-semibold text-gray-800 text-lg">{product.name}</h3>
+                </motion.div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </section>
