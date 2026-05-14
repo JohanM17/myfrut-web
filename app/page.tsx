@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Products } from "@/components/Products";
@@ -6,20 +9,27 @@ import { Catalog } from "@/components/Catalog";
 import { CTA } from "@/components/CTA";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
+import { ContactSidebar } from "@/components/ContactSidebar";
 
 export default function Home() {
+  const [isContactOpen, setIsContactOpen] = useState(false);
+
   return (
-    <>
+    <main className="flex flex-col min-h-screen">
       <Navbar />
-      <main className="flex-1 w-full bg-white">
-        <Hero />
-        <Products />
-        <Benefits />
-        <Catalog />
-        <CTA />
-        <Contact />
-      </main>
+      <Hero onOpenContact={() => setIsContactOpen(true)} />
+      <Products />
+      <Benefits />
+      <Catalog />
+      <CTA />
+      <Contact />
       <Footer />
-    </>
+
+      {/* Sidebar de contacto controlado por el estado global de la página */}
+      <ContactSidebar 
+        isOpen={isContactOpen} 
+        onClose={() => setIsContactOpen(false)} 
+      />
+    </main>
   );
 }
