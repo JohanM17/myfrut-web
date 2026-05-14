@@ -46,10 +46,14 @@ export function Products() {
             <p className="text-red-500 text-sm">Error al cargar productos.</p>
           )}
 
-          {!isLoading && !error && (
+          {!isLoading && !error && products.length === 0 && (
+            <p className="text-gray-400 text-sm italic">No hay productos destacados por ahora.</p>
+          )}
+
+          {!isLoading && !error && products.length > 0 && (
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 w-full">
               {products.map((product, index) => (
-                <motion.div 
+                <motion.article 
                   key={product.id}
                   initial={{ opacity: 0, scale: 0.8, y: 30 }}
                   whileInView={{ opacity: 1, scale: 1, y: 0 }}
@@ -63,7 +67,7 @@ export function Products() {
                   </div>
                   
                   <h3 className="font-semibold text-gray-800 text-lg">{product.name}</h3>
-                </motion.div>
+                </motion.article>
               ))}
             </div>
           )}

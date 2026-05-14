@@ -143,8 +143,8 @@ export function ContactSidebar({ isOpen, onClose }: ContactSidebarProps) {
                 />
               </div>
 
-              {/* Botón de envío con estado de carga */}
-              <div className="pt-4">
+              {/* BOTONES DE ACCIÓN */}
+              <div className="pt-4 space-y-3">
                 <button 
                   type="submit" 
                   disabled={status === "loading" || status === "success"}
@@ -159,6 +159,19 @@ export function ContactSidebar({ isOpen, onClose }: ContactSidebarProps) {
                       Procesando...
                     </>
                   ) : status === "success" ? "¡Mensaje Enviado!" : "Enviar Solicitud"}
+                </button>
+
+                <button 
+                  type="button"
+                  onClick={() => {
+                    if (window.confirm("¿Estás seguro de que deseas limpiar todos los campos del formulario? Esta acción no se puede deshacer.")) {
+                      setFormData({ name: "", email: "", phone: "", message: "" });
+                    }
+                  }}
+                  disabled={status === "loading"}
+                  className="w-full py-2 text-gray-400 hover:text-red-500 text-sm font-medium transition-colors"
+                >
+                  Limpiar formulario
                 </button>
               </div>
 

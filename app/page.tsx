@@ -15,7 +15,7 @@ export default function Home() {
   const [isContactOpen, setIsContactOpen] = useState(false);
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <main className="flex flex-col min-h-screen">
       <Navbar />
       <Hero onOpenContact={() => setIsContactOpen(true)} />
       <Products />
@@ -30,6 +30,6 @@ export default function Home() {
         isOpen={isContactOpen} 
         onClose={() => setIsContactOpen(false)} 
       />
-    </div>
+    </main>
   );
 }

@@ -81,7 +81,7 @@ export function Catalog() {
           {!isLoading && !error && fruits.length > 0 && (
             <div className="grid md:grid-cols-3 lg:grid-cols-4 gap-8 w-full">
               {fruits.map((fruit, idx) => (
-                <motion.div 
+                <motion.article 
                   key={fruit.id}
                   initial={{ opacity: 0, x: idx % 2 === 0 ? -60 : 60, y: 20 }}
                   whileInView={{ opacity: 1, x: 0, y: 0 }}
@@ -102,7 +102,7 @@ export function Catalog() {
                     </h3>
                     <p className="text-green-600 font-medium mt-1">${fruit.price} / kg</p>
                   </div>
-                </motion.div>
+                </motion.article>
               ))}
             </div>
           )}
