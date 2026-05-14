@@ -105,10 +105,10 @@ export function Hero({ onOpenContact }: HeroProps) {
             Calidad garantizada y atención directa por WhatsApp
           </p>
           
-          <div className="mt-10">
+          <div className="mt-8 lg:mt-10">
             <button 
               onClick={onOpenContact}
-              className="bg-gradient-to-t from-emerald-950 via-green-800 to-green-500 hover:from-green-900 hover:via-green-700 hover:to-green-400 text-white px-10 py-5 rounded-xl text-xl lg:text-3xl font-black shadow-[0_15px_30px_rgba(0,0,0,0.6)] hover:-translate-y-2 transition-all duration-300 ring-2 ring-green-900/50"
+              className="bg-gradient-to-t from-emerald-950 via-green-800 to-green-500 hover:from-green-900 hover:via-green-700 hover:to-green-400 text-white px-6 py-4 lg:px-10 lg:py-5 rounded-xl text-lg lg:text-3xl font-black shadow-[0_15px_30px_rgba(0,0,0,0.6)] hover:-translate-y-2 transition-all duration-300 ring-2 ring-green-900/50"
             >
               Consultar productos
             </button>
