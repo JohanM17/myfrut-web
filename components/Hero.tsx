@@ -9,7 +9,11 @@ const poppins = Poppins({
   subsets: ["latin"],
 });
 
-export function Hero() {
+interface HeroProps {
+  onOpenContact: () => void;
+}
+
+export function Hero({ onOpenContact }: HeroProps) {
   return (
     <section id="inicio" className="min-h-[650px] lg:min-h-[700px] py-20 flex items-center relative bg-green-50 overflow-hidden">
       {/* Background Image Container */}
@@ -102,7 +106,10 @@ export function Hero() {
           </p>
           
           <div className="mt-10">
-            <button className="bg-gradient-to-t from-emerald-950 via-green-800 to-green-500 hover:from-green-900 hover:via-green-700 hover:to-green-400 text-white px-10 py-5 rounded-xl text-xl lg:text-3xl font-black shadow-[0_15px_30px_rgba(0,0,0,0.6)] hover:-translate-y-2 transition-all duration-300 ring-2 ring-green-900/50">
+            <button 
+              onClick={onOpenContact}
+              className="bg-gradient-to-t from-emerald-950 via-green-800 to-green-500 hover:from-green-900 hover:via-green-700 hover:to-green-400 text-white px-10 py-5 rounded-xl text-xl lg:text-3xl font-black shadow-[0_15px_30px_rgba(0,0,0,0.6)] hover:-translate-y-2 transition-all duration-300 ring-2 ring-green-900/50"
+            >
               Consultar productos
             </button>
           </div>
